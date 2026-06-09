@@ -1,39 +1,39 @@
 <script setup lang="ts">
-import login_image from '../../assets/online-shopping.png';
-import LayoutView from '../../layout/LayoutView.vue';
-import TextBox from '../../components/input/TextBox.vue';
-import TextLabel from '../../components/input/TextLabel.vue';
-import type { LoginRequest } from '../../types/auth';
-import { useAuthStore } from '../../stores/auth';
-import { reactive, onMounted } from 'vue';
-import { useRouter } from 'vue-router';
+// import login_image from '../../assets/online-shopping.png';
+// import LayoutView from '../../layout/LayoutView.vue';
+// import TextBox from '../../components/input/TextBox.vue';
+// import TextLabel from '../../components/input/TextLabel.vue';
+// import type { LoginRequest } from '../../types/auth';
+// import { useAuthStore } from '../../stores/auth';
+// import { reactive, onMounted } from 'vue';
+// import { useRouter } from 'vue-router';
 
-const authStore = useAuthStore();
-const router = useRouter();
+// const authStore = useAuthStore();
+// const router = useRouter();
 
-onMounted(() => {
-    if (authStore.token) {
-        router.push("/home")
-    }
-})
+// onMounted(() => {
+//     if (authStore.token) {
+//         router.push("/home")
+//     }
+// })
 
-const data = reactive<LoginRequest>({
-    email: "",
-    password: "",
-})
+// const data = reactive<LoginRequest>({
+//     email: "",
+//     password: "",
+// })
 
-const submitForm = async (payload: LoginRequest) => {
-    const response = await authStore.login(payload);
+// const submitForm = async (payload: LoginRequest) => {
+//     const response = await authStore.login(payload);
 
-    if (response?.status) {
-        router.push("/home")
-    }
-    return;
-}
+//     if (response?.status) {
+//         router.push("/home")
+//     }
+//     return;
+// }
 
 </script>
 <template>
-    <LayoutView>
+    <!-- <LayoutView>
         <form @submit.prevent="submitForm(data)" class="flex flex-row items-center justify-center w-full h-screen">
             <div class="w-full flex flex-row items-center justify-center bg-gray-200">
                 <img :src="login_image" alt="">
@@ -78,5 +78,12 @@ const submitForm = async (payload: LoginRequest) => {
                 </div>
             </div>
         </form>
-    </LayoutView>
+    </LayoutView> -->
+
+    <body class="font-body-md text-body-md antialiased">
+        <main class="min-h-screen flex flex-col md:flex-row">
+            <section class="hidden md:block md:w-1/2 lg:w-3/5 relative overflow-hidden bg-surface-container-highest">
+            </section>
+        </main>
+    </body>
 </template>
