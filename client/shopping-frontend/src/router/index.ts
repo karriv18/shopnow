@@ -7,6 +7,8 @@ import AboutView from "../views/Home/AboutView.vue";
 import ForgotPassView from "../views/Auth/ForgotPassView.vue";
 import CartView from "../views/Cart/CartView.vue";
 import ProfileView from "../views/User/ProfileView.vue";
+import ProductDetailView from "../views/Product/ProductDetailView.vue";
+import WishlistView from "../views/Wishlist/WishlistView.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -55,6 +57,16 @@ const router = createRouter({
       path: "/profile", 
       name: "profile", 
       component: ProfileView
+    },
+    {
+      path: "/product-detail",
+      name: "product-detail",
+      component: ProductDetailView,
+    },
+        {
+      path: "/wishlist",
+      name: "wishlist",
+      component: WishlistView,
     },
   ],
 });
